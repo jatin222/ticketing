@@ -11,6 +11,9 @@ RUN apt-get update && apt-get install -y \
 
 RUN docker-php-ext-install pdo pdo_mysql mbstring zip exif pcntl
 
+# Install the phpredis extension for Redis queue/cache support
+RUN pecl install redis && docker-php-ext-enable redis
+
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 # Install Node.js 22 LTS (via NodeSource) so npm/vite run inside the container

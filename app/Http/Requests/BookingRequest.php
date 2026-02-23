@@ -15,7 +15,7 @@ class BookingRequest extends FormRequest
     {
         return [
             'event_id' => ['required', 'integer', 'exists:events,id'],
-            'email'    => ['required', 'email:rfc,dns'],
+            'email'    => ['required', 'email:rfc'],
             'quantity' => ['required', 'integer', 'min:1', 'max:10'],
         ];
     }

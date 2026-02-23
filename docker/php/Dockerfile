@@ -13,4 +13,8 @@ RUN docker-php-ext-install pdo pdo_mysql mbstring zip exif pcntl
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
+# Install Node.js 22 LTS (via NodeSource) so npm/vite run inside the container
+RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y nodejs
+
 WORKDIR /var/www

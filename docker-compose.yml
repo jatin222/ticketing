@@ -49,3 +49,11 @@ services:
     depends_on:
       - app
       - redis
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: ticketing_mailpit
+    ports:
+      - "8025:8025"   # Web UI – open http://localhost:8025 to see captured emails
+      - "1025:1025"   # SMTP – Laravel sends to this port inside the Docker network
